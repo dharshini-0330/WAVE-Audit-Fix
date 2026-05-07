@@ -1,0 +1,599 @@
+<!-- ========================================================= -->
+<!--              WAVE AUDIT & FIX - ACCESSIBLE BLOG           -->
+<!-- ========================================================= -->
+<!-- This webpage is created after fixing common WAVE errors   -->
+<!-- like missing labels, low contrast, missing alt text,      -->
+<!-- improper heading order, empty links, and accessibility.   -->
+<!-- ========================================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ===== META TAGS ===== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Accessible blog page created using semantic HTML and accessibility best practices.">
+
+    <title>WAVE Audit & Fix</title>
+
+    <!-- ===== INTERNAL CSS ===== -->
+
+    <style>
+
+        /* ========================================= */
+        /*              GLOBAL RESET                 */
+        /* ========================================= */
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, Helvetica, sans-serif;
+            background:#f4f6f9;
+            color:#111827;
+            line-height:1.7;
+        }
+
+        /* ========================================= */
+        /*                 SKIP LINK                 */
+        /* ========================================= */
+
+        .skip-link{
+            position:absolute;
+            top:-40px;
+            left:0;
+            background:#000;
+            color:#fff;
+            padding:10px 20px;
+            z-index:100;
+            text-decoration:none;
+        }
+
+        .skip-link:focus{
+            top:10px;
+        }
+
+        /* ========================================= */
+        /*                  HEADER                   */
+        /* ========================================= */
+
+        header{
+            background:#0f172a;
+            color:white;
+            padding:30px;
+            text-align:center;
+        }
+
+        header h1{
+            font-size:42px;
+            margin-bottom:10px;
+        }
+
+        header p{
+            font-size:18px;
+            color:#d1d5db;
+        }
+
+        /* ========================================= */
+        /*                 NAVIGATION                */
+        /* ========================================= */
+
+        nav{
+            background:#1e293b;
+            padding:15px;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            flex-wrap:wrap;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            padding:8px 15px;
+            border-radius:6px;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a:focus{
+            background:#2563eb;
+            outline:none;
+        }
+
+        /* ========================================= */
+        /*                  MAIN                     */
+        /* ========================================= */
+
+        main{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+            padding:40px 0;
+        }
+
+        /* ========================================= */
+        /*                  SECTION                  */
+        /* ========================================= */
+
+        section{
+            margin-bottom:40px;
+        }
+
+        /* ========================================= */
+        /*                  ARTICLE                  */
+        /* ========================================= */
+
+        article{
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            margin-bottom:30px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        article h2{
+            color:#2563eb;
+            margin-bottom:15px;
+            font-size:32px;
+        }
+
+        article h3{
+            color:#1e293b;
+            margin:20px 0 10px;
+        }
+
+        article p{
+            margin-bottom:15px;
+        }
+
+        /* ========================================= */
+        /*                  IMAGES                   */
+        /* ========================================= */
+
+        article img{
+            width:100%;
+            border-radius:10px;
+            margin:20px 0;
+        }
+
+        /* ========================================= */
+        /*                  TABLE                    */
+        /* ========================================= */
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        table caption{
+            font-size:22px;
+            font-weight:bold;
+            margin-bottom:15px;
+        }
+
+        table th,
+        table td{
+            border:1px solid #cbd5e1;
+            padding:15px;
+            text-align:left;
+        }
+
+        table th{
+            background:#2563eb;
+            color:white;
+        }
+
+        /* ========================================= */
+        /*                  ASIDE                    */
+        /* ========================================= */
+
+        aside{
+            background:#dbeafe;
+            padding:25px;
+            border-left:6px solid #2563eb;
+            border-radius:10px;
+        }
+
+        aside h2{
+            margin-bottom:15px;
+            color:#1e3a8a;
+        }
+
+        aside ul{
+            margin-left:20px;
+        }
+
+        aside ul li{
+            margin-bottom:10px;
+        }
+
+        /* ========================================= */
+        /*                 BUTTON                    */
+        /* ========================================= */
+
+        button{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:15px 25px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+            margin-top:20px;
+        }
+
+        button:hover,
+        button:focus{
+            background:#1d4ed8;
+            outline:3px solid #93c5fd;
+        }
+
+        /* ========================================= */
+        /*                  FOOTER                   */
+        /* ========================================= */
+
+        footer{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            padding:25px;
+            margin-top:40px;
+        }
+
+        footer p{
+            margin:8px 0;
+        }
+
+        /* ========================================= */
+        /*              RESPONSIVE DESIGN            */
+        /* ========================================= */
+
+        @media(max-width:768px){
+
+            header h1{
+                font-size:30px;
+            }
+
+            article h2{
+                font-size:26px;
+            }
+
+            nav ul{
+                flex-direction:column;
+                align-items:center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!--               SKIP LINK                   -->
+    <!-- ========================================= -->
+
+    <a href="#main-content"
+       class="skip-link">
+
+       Skip to Main Content
+
+    </a>
+
+    <!-- ========================================= -->
+    <!--                  HEADER                   -->
+    <!-- ========================================= -->
+
+    <header>
+
+        <h1>WAVE Audit & Accessibility Fix</h1>
+
+        <p>
+            A fully accessible semantic webpage after fixing
+            WAVE accessibility errors and warnings.
+        </p>
+
+    </header>
+
+    <!-- ========================================= -->
+    <!--                 NAVIGATION                -->
+    <!-- ========================================= -->
+
+    <nav aria-label="Main Navigation">
+
+        <ul>
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#audit">Audit</a>
+            </li>
+
+            <li>
+                <a href="#fixes">Fixes</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- ========================================= -->
+    <!--                  MAIN                     -->
+    <!-- ========================================= -->
+
+    <main id="main-content">
+
+        <!-- ===================================== -->
+        <!--              INTRO SECTION            -->
+        <!-- ===================================== -->
+
+        <section id="home">
+
+            <article>
+
+                <h2>What is WAVE Accessibility Tool?</h2>
+
+                <p>
+                    WAVE is a web accessibility evaluation tool
+                    developed by WebAIM. It helps developers identify
+                    accessibility problems like missing labels,
+                    low color contrast, missing alt text,
+                    empty buttons, and heading issues.
+                </p>
+
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+                     alt="Developer checking website accessibility on a laptop">
+
+                <h3>Why Accessibility Matters?</h3>
+
+                <p>
+                    Accessible websites can be used by everyone,
+                    including people with disabilities.
+                    Accessibility improves usability,
+                    SEO performance, and user experience.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- ===================================== -->
+        <!--              AUDIT SECTION            -->
+        <!-- ===================================== -->
+
+        <section id="audit">
+
+            <article>
+
+                <h2>Common WAVE Errors Found</h2>
+
+                <p>
+                    During accessibility testing,
+                    the following issues were detected and fixed.
+                </p>
+
+                <!-- ===== ACCESSIBLE TABLE ===== -->
+
+                <table>
+
+                    <caption>
+                        Accessibility Issues and Fixes
+                    </caption>
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Issue</th>
+
+                            <th scope="col">Problem</th>
+
+                            <th scope="col">Solution</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Missing Alt Text</td>
+
+                            <td>
+                                Images were not readable
+                                by screen readers.
+                            </td>
+
+                            <td>
+                                Added descriptive alt attributes.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Low Contrast</td>
+
+                            <td>
+                                Text was difficult to read.
+                            </td>
+
+                            <td>
+                                Updated colors for better contrast.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Missing Labels</td>
+
+                            <td>
+                                Forms lacked proper labels.
+                            </td>
+
+                            <td>
+                                Connected labels with inputs.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Heading Errors</td>
+
+                            <td>
+                                Improper heading hierarchy.
+                            </td>
+
+                            <td>
+                                Used logical h1 to h3 structure.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Keyboard Navigation</td>
+
+                            <td>
+                                Some links were hard to access.
+                            </td>
+
+                            <td>
+                                Added focus styles and skip links.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </article>
+
+        </section>
+
+        <!-- ===================================== -->
+        <!--               FIXES SECTION           -->
+        <!-- ===================================== -->
+
+        <section id="fixes">
+
+            <article>
+
+                <h2>Accessibility Improvements Applied</h2>
+
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"
+                     alt="Modern coding setup for accessible web design">
+
+                <h3>Semantic HTML</h3>
+
+                <p>
+                    Proper semantic tags like header, nav,
+                    main, section, article, aside, and footer
+                    were used for better structure.
+                </p>
+
+                <h3>Keyboard Accessibility</h3>
+
+                <p>
+                    Focus states and keyboard navigation
+                    were improved to help users
+                    navigate without a mouse.
+                </p>
+
+                <h3>ARIA Attributes</h3>
+
+                <p>
+                    ARIA labels and navigation roles
+                    were added to improve support
+                    for assistive technologies.
+                </p>
+
+                <button aria-label="Read More About Accessibility">
+
+                    Learn More
+
+                </button>
+
+            </article>
+
+        </section>
+
+        <!-- ===================================== -->
+        <!--                  ASIDE                -->
+        <!-- ===================================== -->
+
+        <aside>
+
+            <h2>Accessibility Checklist</h2>
+
+            <ul>
+
+                <li>Added alt text for all images</li>
+
+                <li>Improved color contrast ratio</li>
+
+                <li>Used semantic HTML elements</li>
+
+                <li>Added skip navigation link</li>
+
+                <li>Ensured keyboard accessibility</li>
+
+                <li>Used proper heading order</li>
+
+                <li>Created accessible tables</li>
+
+                <li>Added ARIA labels where needed</li>
+
+            </ul>
+
+        </aside>
+
+    </main>
+
+    <!-- ========================================= -->
+    <!--                  FOOTER                   -->
+    <!-- ========================================= -->
+
+    <footer id="contact">
+
+        <p>
+            © 2026 WAVE Accessibility Audit Project
+        </p>
+
+        <p>
+            Designed using HTML5, CSS3, and Accessibility Best Practices.
+        </p>
+
+    </footer>
+
+</body>
+</html>
